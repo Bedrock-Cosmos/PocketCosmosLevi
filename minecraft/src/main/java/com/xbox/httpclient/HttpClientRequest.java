@@ -28,7 +28,10 @@ import java.util.concurrent.TimeUnit;
 
 public class HttpClientRequest {
     private static final byte[] NO_BODY = new byte[0];
-    private static final OkHttpClient OK_CLIENT = new OkHttpClient.Builder().retryOnConnectionFailure(false).build();
+    private static final OkHttpClient OK_CLIENT = new OkHttpClient.Builder()
+            .retryOnConnectionFailure(false)
+            .addInterceptor(SpoofInterceptor.INSTANCE)
+            .build();
     private final Context appContext;
     private Request.Builder requestBuilder = new Request.Builder();
 
